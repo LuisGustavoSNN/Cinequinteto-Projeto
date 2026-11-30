@@ -63,15 +63,6 @@ function salvarCompra() {
     localStorage.setItem('cineQuintetoCompra', JSON.stringify(compra))
 }
 
-function lerSacola() {
-    return compra.sacola
-}
-
-function salvarSacola(sacola) {
-    compra.sacola = sacola
-    salvarCompra()
-}
-
 function formatarPreco(valor) {
     return 'R$ ' + valor.toFixed(2).replace('.', ',')
 }
@@ -90,12 +81,6 @@ function criarImagem(pasta, id, classe) {
     return imagem
 }
 
-function criarLink(texto, endereco, classe) {
-    const link = criarElemento('a', classe, texto)
-    link.href = './' + endereco
-    return link
-}
-
 function criarBotao(texto, classe) {
     const botao = criarElemento('button', classe, texto)
     botao.type = 'button'
@@ -103,21 +88,29 @@ function criarBotao(texto, classe) {
 }
 
 function buscarFilme(id) {
-    for (const filme of filmes) {
-        if (filme.id === id) return filme
+    for (let i = 0; i < filmes.length; i++) {
+        if (filmes[i].id === id) {
+            return filmes[i]
+        }
     }
 }
 
 function buscarProduto(id) {
-    for (const produto of produtos) {
-        if (produto.id === id) return produto
+    for (let i = 0; i < produtos.length; i++) {
+        if (produtos[i].id === id) {
+            return produtos[i]
+        }
     }
 }
 
 function criarMetadados(filme) {
     const meta = criarElemento('span', 'film-meta')
     const idade = criarElemento('span', 'rating rating-' + filme.idade, filme.idade)
-    idade.title = filme.idade === 'L' ? 'Classificação livre' : 'Classificação ' + filme.idade + ' anos'
+    if (filme.idade === 'L') {
+        idade.title = 'Classificação livre'
+    } else {
+        idade.title = 'Classificação ' + filme.idade + ' anos'
+    }
     meta.appendChild(idade)
     meta.appendChild(criarElemento('span', '', filme.ano + ' · ' + filme.genero + ' · ' + filme.duracao))
     return meta
@@ -161,18 +154,30 @@ function criarCardProduto(produto) {
 
 function iniciarHome() {
     const cinema = document.querySelector('#cinema-inicio')
-    if (compra.sessao) cinema.value = compra.sessao.cinema
+    if (compra.sessao) {
+        cinema.value = compra.sessao.cinema
+    }
+
     function atualizarCinema() {
         const links = document.querySelectorAll('a[href^="./sessoes.html"]')
-        for (const link of links) {
-            if (link.closest('#unidades')) continue
-            const destino = new URL(link.href)
-            destino.searchParams.set('cinema', cinema.value)
-            link.setAttribute('href', './sessoes.html' + destino.search)
+        for (let i = 0; i < links.length; i++) {
+            const link = links[i]
+            if (!link.closest('#unidades')) {
+                const dadosLink = new URLSearchParams(link.search)
+                dadosLink.set('cinema', cinema.value)
+                link.href = './sessoes.html?' + dadosLink.toString()
+            }
         }
     }
     cinema.addEventListener('change', atualizarCinema)
     atualizarCinema()
+}
+
+function marcarBotaoSelecionado(lista, botaoSelecionado) {
+    const botoes = lista.querySelectorAll('button')
+    for (let i = 0; i < botoes.length; i++) {
+        botoes[i].setAttribute('aria-pressed', botoes[i] === botaoSelecionado)
+    }
 }
 
 function iniciarSessoes() {
@@ -183,12 +188,18 @@ function iniciarSessoes() {
     const continuar = document.querySelector('#continuar')
     const sessaoSalva = compra.sessao
     const primeiroDia = codigoData(hoje)
-    const diasAteSegunda = (1 - hoje.getDay() + 7) % 7
-    const dataPromocao = parametros.get('promo') === 'segunda' ? codigoData(diaDaProgramacao(diasAteSegunda)) : null
-    let diaEscolhido = dataPromocao || primeiroDia
+    let dataPromocao = null
+    let diaEscolhido = primeiroDia
     let horarioEscolhido = null
 
-    for (const filme of filmes) {
+    if (parametros.get('promo') === 'segunda') {
+        const diasAteSegunda = (1 - hoje.getDay() + 7) % 7
+        dataPromocao = codigoData(diaDaProgramacao(diasAteSegunda))
+        diaEscolhido = dataPromocao
+    }
+
+    for (let i = 0; i < filmes.length; i++) {
+        const filme = filmes[i]
         if (!filme.estreia) {
             const opcao = criarElemento('option', '', filme.nome)
             opcao.value = filme.id
@@ -225,34 +236,45 @@ function iniciarSessoes() {
         poster.alt = 'Pôster de ' + filme.nome
         poster.hidden = false
         document.querySelector('#filme-nome').textContent = filme.nome
-        document.querySelector('#filme-meta').replaceChildren(criarMetadados(filme))
+        const meta = document.querySelector('#filme-meta')
+        meta.textContent = ''
+        meta.appendChild(criarMetadados(filme))
         document.querySelector('#filme-sinopse').textContent = filme.sinopse
     }
 
     function atualizarHorarios() {
-        listaHorarios.replaceChildren()
-        const central = selectCinema.value === 'centro'
+        listaHorarios.textContent = ''
         const filme = buscarFilme(selectFilme.value)
-        const sala = central ? filme.sala : filme.sala + 1
-        const formato = filme.tem3D ? '3D' : '2D'
+        let sala = filme.sala
+        let horas = ['12:10', '15:30', '18:50', '22:10']
+        let formato = '2D'
+
+        if (selectCinema.value === 'parque') {
+            sala++
+            horas = ['10:45', '14:05', '17:25', '20:45']
+        }
+        if (filme.tem3D) {
+            formato = '3D'
+        }
+
         const horarios = [
-            { hora: central ? '12:10' : '10:45', sala, formato: '2D', idioma: 'Dublada' },
-            { hora: central ? '15:30' : '14:05', sala, formato, idioma: 'Dublada' },
-            { hora: central ? '18:50' : '17:25', sala, formato: '2D', idioma: 'Legendada' },
-            { hora: central ? '22:10' : '20:45', sala, formato, idioma: 'Legendada' }
+            { hora: horas[0], sala, formato: '2D', idioma: 'Dublada' },
+            { hora: horas[1], sala, formato, idioma: 'Dublada' },
+            { hora: horas[2], sala, formato: '2D', idioma: 'Legendada' },
+            { hora: horas[3], sala, formato, idioma: 'Legendada' }
         ]
 
-        for (const horario of horarios) {
+        for (let i = 0; i < horarios.length; i++) {
+            const horario = horarios[i]
             if (diaEscolhido === dataPromocao && horario.formato !== '2D') continue
             const botao = criarBotao(horario.hora, '')
             botao.appendChild(criarElemento('small', '', horario.formato + ' · ' + horario.idioma))
             botao.appendChild(criarElemento('small', '', 'Sala ' + horario.sala))
-            botao.setAttribute('aria-pressed', Boolean(horarioEscolhido && horarioEscolhido.hora === horario.hora))
+            const selecionado = horarioEscolhido !== null && horarioEscolhido.hora === horario.hora
+            botao.setAttribute('aria-pressed', selecionado)
             botao.addEventListener('click', function () {
                 horarioEscolhido = horario
-                for (const item of listaHorarios.querySelectorAll('button')) {
-                    item.setAttribute('aria-pressed', item === botao)
-                }
+                marcarBotaoSelecionado(listaHorarios, botao)
                 continuar.disabled = false
             })
             listaHorarios.appendChild(botao)
@@ -263,17 +285,18 @@ function iniciarSessoes() {
     for (let i = 0; i < 7; i++) {
         const data = diaDaProgramacao(i)
         const codigo = codigoData(data)
-        const diaSemana = data.toLocaleDateString('pt-BR', { weekday: 'short' })
-        const botao = criarBotao(i === 0 ? 'Hoje' : diaSemana, '')
+        let diaSemana = data.toLocaleDateString('pt-BR', { weekday: 'short' })
+        if (i === 0) {
+            diaSemana = 'Hoje'
+        }
+        const botao = criarBotao(diaSemana, '')
         botao.appendChild(criarElemento('small', '', dataCurta(codigo)))
         botao.setAttribute('aria-pressed', diaEscolhido === codigo)
         botao.addEventListener('click', function () {
             if (diaEscolhido === codigo) return
             diaEscolhido = codigo
             horarioEscolhido = null
-            for (const item of listaDias.querySelectorAll('button')) {
-                item.setAttribute('aria-pressed', item === botao)
-            }
+            marcarBotaoSelecionado(listaDias, botao)
             atualizarHorarios()
         })
         listaDias.appendChild(botao)
@@ -325,7 +348,10 @@ function precoInteira(sessao) {
 
 function precoIngresso(sessao, tipo) {
     const inteira = precoInteira(sessao)
-    return tipo === 'meia' ? inteira / 2 : inteira
+    if (tipo === 'meia') {
+        return inteira / 2
+    }
+    return inteira
 }
 
 function quantidadeIngressos(pedido) {
@@ -334,8 +360,9 @@ function quantidadeIngressos(pedido) {
 
 function totalIngressos(pedido) {
     let total = 0
-    for (const tipo of tipos) {
-        total += pedido.ingressos[tipo.id] * precoIngresso(pedido.sessao, tipo.id)
+    for (let i = 0; i < tipos.length; i++) {
+        const id = tipos[i].id
+        total += pedido.ingressos[id] * precoIngresso(pedido.sessao, id)
     }
     return total
 }
@@ -364,30 +391,40 @@ function iniciarAssentos() {
         continuar.disabled = quantidade === 0
     }
 
-    for (const fileira of fileiras) {
+    for (let i = 0; i < fileiras.length; i++) {
+        const fileira = fileiras[i]
         mapa.appendChild(criarElemento('span', 'row-label', fileira))
         for (let numero = 1; numero <= 10; numero++) {
             if (numero === 6) mapa.appendChild(criarElemento('span', 'seat-aisle'))
             const id = fileira + numero
             const botao = criarBotao(numero, 'seat')
             botao.disabled = ocupados.includes(id)
-            botao.setAttribute('aria-label', 'Assento ' + id + (botao.disabled ? ', ocupado' : ''))
-            botao.classList.toggle('occupied', botao.disabled)
-            botao.classList.toggle('selected', compra.assentos.includes(id))
-            botao.setAttribute('aria-pressed', compra.assentos.includes(id))
+            let descricao = 'Assento ' + id
+            if (botao.disabled) {
+                descricao += ', ocupado'
+                botao.classList.add('occupied')
+            }
+            botao.setAttribute('aria-label', descricao)
+            const selecionado = compra.assentos.includes(id)
+            if (selecionado) {
+                botao.classList.add('selected')
+            }
+            botao.setAttribute('aria-pressed', selecionado)
 
             botao.addEventListener('click', function () {
                 const indice = compra.assentos.indexOf(id)
                 if (indice >= 0) {
                     compra.assentos.splice(indice, 1)
+                    botao.classList.remove('selected')
+                    botao.setAttribute('aria-pressed', false)
                 } else {
                     compra.assentos.push(id)
+                    botao.classList.add('selected')
+                    botao.setAttribute('aria-pressed', true)
                 }
-                const selecionado = compra.assentos.includes(id)
-                botao.classList.toggle('selected', selecionado)
-                botao.setAttribute('aria-pressed', selecionado)
 
-                while (quantidadeIngressos(compra) > compra.assentos.length) {
+                const ingressosExcedentes = quantidadeIngressos(compra) - compra.assentos.length
+                for (let i = 0; i < ingressosExcedentes; i++) {
                     if (compra.ingressos.inteira > 0) {
                         compra.ingressos.inteira--
                     } else {
@@ -417,18 +454,25 @@ function iniciarIngressos() {
 
     function atualizarIngressos() {
         const faltam = maximo - quantidadeIngressos(compra)
-        for (const controle of controles) {
+        for (let i = 0; i < controles.length; i++) {
+            const controle = controles[i]
             const quantidade = compra.ingressos[controle.id]
             controle.quantidade.textContent = quantidade
             controle.diminuir.disabled = quantidade === 0
             controle.aumentar.disabled = faltam === 0
         }
         document.querySelector('#total-ingressos').textContent = formatarPreco(totalIngressos(compra))
-        document.querySelector('#ingressos-restantes').textContent = faltam > 0 ? 'Faltam selecionar ' + faltam + ' ingresso(s).' : 'Todos os assentos têm ingresso.'
+        const aviso = document.querySelector('#ingressos-restantes')
+        if (faltam > 0) {
+            aviso.textContent = 'Faltam selecionar ' + faltam + ' ingresso(s).'
+        } else {
+            aviso.textContent = 'Todos os assentos têm ingresso.'
+        }
         continuar.disabled = faltam !== 0
     }
 
-    for (const tipo of tipos) {
+    for (let i = 0; i < tipos.length; i++) {
+        const tipo = tipos[i]
         const linha = criarElemento('div', 'ticket-option')
         const descricao = criarElemento('div', '')
         descricao.appendChild(criarElemento('strong', '', tipo.nome))
@@ -452,8 +496,11 @@ function iniciarIngressos() {
             atualizarIngressos()
         })
 
-        controle.append(diminuir, quantidade, aumentar)
-        linha.append(descricao, controle)
+        controle.appendChild(diminuir)
+        controle.appendChild(quantidade)
+        controle.appendChild(aumentar)
+        linha.appendChild(descricao)
+        linha.appendChild(controle)
         opcoes.appendChild(linha)
         controles.push({ id: tipo.id, quantidade, diminuir, aumentar })
     }
@@ -468,33 +515,40 @@ function iniciarIngressos() {
 
 function totalBomboniere(sacola) {
     let total = 0
-    for (const item of sacola) {
-        total += buscarProduto(item.id).preco * item.quantidade
+    for (let i = 0; i < sacola.length; i++) {
+        const item = sacola[i]
+        const produto = buscarProduto(item.id)
+        total += produto.preco * item.quantidade
     }
     return total
 }
 
-function adicionarItem(evento) {
-    const botao = evento.currentTarget
-    const sacola = lerSacola()
-    const id = botao.dataset.id
-    for (const item of sacola) {
-        if (item.id === id) {
-            item.quantidade++
-            salvarSacola(sacola)
-            atualizarSacola()
-            return
+function buscarPosicaoNaSacola(id) {
+    for (let i = 0; i < compra.sacola.length; i++) {
+        if (compra.sacola[i].id === id) {
+            return i
         }
     }
-    sacola.push({ id, quantidade: 1 })
-    salvarSacola(sacola)
+    return -1
+}
+
+function adicionarItem(evento) {
+    const botao = evento.currentTarget
+    const id = botao.dataset.id
+    const posicao = buscarPosicaoNaSacola(id)
+    if (posicao >= 0) {
+        compra.sacola[posicao].quantidade++
+    } else {
+        compra.sacola.push({ id, quantidade: 1 })
+    }
+    salvarCompra()
     atualizarSacola()
 }
 
 function atualizarSacola() {
     const lista = document.querySelector('#itens-sacola')
-    const sacola = lerSacola()
-    lista.replaceChildren()
+    const sacola = compra.sacola
+    lista.textContent = ''
     if (sacola.length === 0) {
         lista.appendChild(criarElemento('p', 'form-note', 'Sua sacola está vazia.'))
     }
@@ -507,24 +561,37 @@ function atualizarSacola() {
         botao.setAttribute('aria-label', 'Remover uma unidade de ' + produto.nome)
         botao.addEventListener('click', function () {
             item.quantidade--
-            if (item.quantidade === 0) sacola.splice(i, 1)
-            salvarSacola(sacola)
+            if (item.quantidade === 0) {
+                sacola.splice(i, 1)
+            }
+            salvarCompra()
             atualizarSacola()
             const botoes = lista.querySelectorAll('button')
-            if (botoes.length) botoes[Math.min(i, botoes.length - 1)].focus()
+            if (botoes.length > 0) {
+                botoes[Math.min(i, botoes.length - 1)].focus()
+            }
         })
         linha.appendChild(botao)
         lista.appendChild(linha)
     }
     document.querySelector('#subtotal-produtos').textContent = formatarPreco(totalBomboniere(sacola))
     const continuar = document.querySelector('#continuar-cardapio')
-    if (continuar) continuar.textContent = sacola.length ? 'Continuar' : 'Continuar sem produtos'
-    for (const botao of document.querySelectorAll('.add-item')) {
-        let quantidade = 0
-        for (const item of sacola) {
-            if (item.id === botao.dataset.id) quantidade = item.quantidade
+    if (continuar) {
+        continuar.textContent = 'Continuar'
+        if (sacola.length === 0) {
+            continuar.textContent = 'Continuar sem produtos'
         }
-        botao.textContent = quantidade > 0 ? 'Adicionar · ' + quantidade + ' na sacola' : 'Adicionar'
+    }
+
+    const botoes = document.querySelectorAll('.add-item')
+    for (let i = 0; i < botoes.length; i++) {
+        const botao = botoes[i]
+        const posicao = buscarPosicaoNaSacola(botao.dataset.id)
+        if (posicao >= 0) {
+            botao.textContent = 'Adicionar · ' + sacola[posicao].quantidade + ' na sacola'
+        } else {
+            botao.textContent = 'Adicionar'
+        }
     }
 }
 
@@ -535,17 +602,20 @@ function compraPronta() {
 
 function iniciarCardapio() {
     const lista = document.querySelector('#produtos')
-    for (const produto of produtos) {
-        lista.appendChild(criarCardProduto(produto))
+    for (let i = 0; i < produtos.length; i++) {
+        lista.appendChild(criarCardProduto(produtos[i]))
     }
 
     if (compraPronta()) {
-        const continuar = criarLink('Continuar', 'login.html', 'btn btn-primary')
+        const voltar = criarElemento('a', 'btn btn-outline', 'Voltar')
+        voltar.href = './ingressos.html'
+        const continuar = criarElemento('a', 'btn btn-primary', 'Continuar')
+        continuar.href = './login.html'
         continuar.id = 'continuar-cardapio'
-        document.querySelector('#acoes-cardapio').replaceChildren(
-            criarLink('Voltar', 'ingressos.html', 'btn btn-outline'),
-            continuar
-        )
+        const acoes = document.querySelector('#acoes-cardapio')
+        acoes.textContent = ''
+        acoes.appendChild(voltar)
+        acoes.appendChild(continuar)
     }
     atualizarSacola()
 }
@@ -563,15 +633,22 @@ function iniciarIdentificacao() {
         nascimento.max = codigoData(hoje)
 
         function validarConfirmacao() {
-            const coincidem = senha.value === confirmacao.value
-            confirmacao.setCustomValidity(coincidem ? '' : 'As senhas precisam ser iguais.')
+            if (senha.value === confirmacao.value) {
+                confirmacao.setCustomValidity('')
+            } else {
+                confirmacao.setCustomValidity('As senhas precisam ser iguais.')
+            }
         }
 
         senha.addEventListener('input', validarConfirmacao)
         confirmacao.addEventListener('input', validarConfirmacao)
         telefone.addEventListener('input', function () {
             const digitos = telefone.value.replace(/\D/g, '')
-            telefone.setCustomValidity(digitos.length >= 10 ? '' : 'Informe o telefone com DDD.')
+            if (digitos.length >= 10) {
+                telefone.setCustomValidity('')
+            } else {
+                telefone.setCustomValidity('Informe o telefone com DDD.')
+            }
         })
         registro.addEventListener('submit', function (evento) {
             evento.preventDefault()
@@ -587,7 +664,11 @@ function iniciarIdentificacao() {
         const senha = document.querySelector('#senha')
         const mostrarSenha = document.querySelector('#mostrar-senha')
         mostrarSenha.addEventListener('change', function () {
-            senha.type = mostrarSenha.checked ? 'text' : 'password'
+            if (mostrarSenha.checked) {
+                senha.type = 'text'
+            } else {
+                senha.type = 'password'
+            }
         })
 
         if (compraPronta()) visitante.href = './pagamento.html'
@@ -612,7 +693,10 @@ function iniciarIdentificacao() {
 }
 
 function adicionarLinha(resumo, rotulo, valor, classe) {
-    const linha = criarElemento('div', 'summary-line' + (classe ? ' ' + classe : ''))
+    const linha = criarElemento('div', 'summary-line')
+    if (classe) {
+        linha.classList.add(classe)
+    }
     linha.appendChild(criarElemento('span', '', rotulo))
     linha.appendChild(criarElemento('strong', '', valor))
     resumo.appendChild(linha)
@@ -632,14 +716,16 @@ function mostrarResumo(pedido) {
     adicionarLinha(resumo, 'Assentos', pedido.assentos.join(', '))
     adicionarLinha(resumo, 'Ingressos', quantidadeIngressos(pedido))
 
-    for (const tipo of tipos) {
+    for (let i = 0; i < tipos.length; i++) {
+        const tipo = tipos[i]
         const quantidade = pedido.ingressos[tipo.id]
         if (quantidade) {
             adicionarLinha(resumo, quantidade + ' × ' + tipo.nome, formatarPreco(quantidade * precoIngresso(sessao, tipo.id)))
         }
     }
     if (pedido.sacola.length === 0) adicionarLinha(resumo, 'Bomboniere', 'Sem produtos')
-    for (const item of pedido.sacola) {
+    for (let i = 0; i < pedido.sacola.length; i++) {
+        const item = pedido.sacola[i]
         const produto = buscarProduto(item.id)
         adicionarLinha(resumo, item.quantidade + ' × ' + produto.nome, formatarPreco(produto.preco * item.quantidade))
     }
@@ -657,7 +743,11 @@ function iniciarPagamento() {
 
     validade.addEventListener('input', function () {
         const digitos = validade.value.replace(/\D/g, '').slice(0, 4)
-        validade.value = digitos.length > 2 ? digitos.slice(0, 2) + '/' + digitos.slice(2) : digitos
+        if (digitos.length > 2) {
+            validade.value = digitos.slice(0, 2) + '/' + digitos.slice(2)
+        } else {
+            validade.value = digitos
+        }
     })
 
     function atualizarPagamento() {
@@ -669,7 +759,9 @@ function iniciarPagamento() {
     if (compra.formaPagamento === 'cartao') {
         form.querySelector('input[value="cartao"]').checked = true
     }
-    for (const opcao of form.querySelectorAll('input[name="pagamento"]')) {
+    const opcoes = form.querySelectorAll('input[name="pagamento"]')
+    for (let i = 0; i < opcoes.length; i++) {
+        const opcao = opcoes[i]
         opcao.addEventListener('change', function () {
             compra.formaPagamento = opcao.value
             salvarCompra()
