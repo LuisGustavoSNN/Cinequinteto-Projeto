@@ -1,0 +1,107 @@
+@font-face {
+    font-family: "Bebas Neue";
+    src: url("../assets/fonts/BebasNeue-Regular.ttf");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/Inter-Variable.ttf");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #e50914;
+    --color-primary-dark: #b20710;
+    --color-dark: #0d0d0d;
+    --color-panel: #181818;
+    --color-secondary: #252525;
+    --color-light: #ffffff;
+    --color-muted: #a3a3a3;
+    --color-accent: #ff6268;
+    --color-border: #484848;
+
+    --font-size-h1: 64px;
+    --font-size-h2: 50px;
+    --font-size-h3: 25px;
+    --font-size-caption: 14px;
+    --font-title: "Bebas Neue", sans-serif;
+    --font-body: "Inter", sans-serif;
+    color-scheme: dark;
+}
+
+body {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    font-family: var(--font-body);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    color: inherit;
+    font: inherit;
+}
+
+button,
+select,
+summary {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+fieldset {
+    min-width: 0;
+    border: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sr-only,
+.skip-link:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.skip-link:focus {
+    display: inline-block;
+    padding: 9px;
+    background-color: var(--color-primary-dark);
+}

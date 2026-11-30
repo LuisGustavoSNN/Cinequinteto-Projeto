@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confira os filmes, as sessões e a bomboniere do CineQuinteto.">
+    <title>Entrar | CineQuinteto</title>
+    <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
+    <link rel="stylesheet" href="./src/styles/style.css">
+    <script src="./src/scripts/main.js" defer></script>
+</head>
+<body data-page="login">
+    <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="./index.html">
+                <img src="./src/assets/images/cinema/icone-cinequinteto.png" alt="" width="36" height="36">
+                <span>CINE<span>QUINTETO</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Menu principal">
+                <ul>
+                    <li><a href="./index.html#em-cartaz">Em cartaz</a></li>
+                    <li><a href="./index.html#estreias">Em breve</a></li>
+                    <li><a href="./index.html#promocoes">Promoções</a></li>
+                    <li><a href="./cardapio.html">Bomboniere</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="./login.html" class="btn btn-outline">Entrar</a>
+                <a href="./sessoes.html" class="btn btn-primary">Comprar ingressos</a>
+            </div>
+        </div>
+    </header>
+    <main id="conteudo" class="container checkout-page">
+        <nav class="breadcrumb" aria-label="Etapas da compra">
+            <ol>
+                <li><a href="./sessoes.html">Sessões</a></li>
+                <li><a href="./assentos.html">Assentos</a></li>
+                <li><a href="./ingressos.html">Ingressos</a></li>
+                <li><a href="./cardapio.html">Bomboniere</a></li>
+                <li aria-current="step"><span>Identificação</span></li>
+                <li><span>Pagamento</span></li>
+            </ol>
+        </nav>
+        <div class="page-heading">
+            <h1>IDENTIFICAÇÃO</h1>
+            <p>Entre com seu e-mail ou continue como visitante.</p>
+        </div>
+        <div class="auth-columns">
+            <div class="auth-image"><img src="./src/assets/images/cinema/sala.jpg" alt="Sala de cinema com fileiras de poltronas vermelhas"></div>
+            <section class="checkout-box auth-box">
+                <h2>ENTRAR</h2>
+                <form id="login-form" class="login-form" method="post">
+                    <label class="form-row" for="email">
+                        E-mail
+                        <input id="email" name="email" type="email" required autocomplete="email">
+                    </label>
+                    <label class="form-row" for="senha">
+                        Senha
+                        <input id="senha" name="senha" type="password" required autocomplete="current-password">
+                    </label>
+                    <button class="btn btn-primary" type="submit">Entrar</button>
+                    <p class="form-note" id="login-message" role="status"></p>
+                </form>
+                <a class="btn btn-outline" id="guest" href="./index.html">Continuar como visitante</a>
+                <p class="form-note">Primeira vez aqui? <a class="text-link" href="./cadastro.html">Criar cadastro</a></p>
+            </section>
+        </div>
+    </main>
+    <footer class="page-footer">
+        <div class="container footer-content">
+            <div>
+                <a class="logo" href="./index.html">
+                    <img src="./src/assets/images/cinema/icone-cinequinteto.png" alt="" width="36" height="36">
+                    <span>CINE<span>QUINTETO</span></span>
+                </a>
+                <p>Programação, ingressos e bomboniere.</p>
+            </div>
+            <div>
+                <h2>O CINEMA</h2>
+                <a href="./index.html#unidades">Nossas unidades</a>
+                <a href="./index.html#promocoes">Promoções</a>
+            </div>
+            <div>
+                <h2>PLANEJE SUA VISITA</h2>
+                <a href="./sessoes.html">Ver sessões</a>
+                <a href="./cardapio.html">Ver bomboniere</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">CineQuinteto</div>
+    </footer>
+</body>
+</html>

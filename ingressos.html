@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confira os filmes, as sessões e a bomboniere do CineQuinteto.">
+    <title>Ingressos | CineQuinteto</title>
+    <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
+    <link rel="stylesheet" href="./src/styles/style.css">
+    <script src="./src/scripts/main.js" defer></script>
+</head>
+<body data-page="ingressos">
+    <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="./index.html">
+                <img src="./src/assets/images/cinema/icone-cinequinteto.png" alt="" width="36" height="36">
+                <span>CINE<span>QUINTETO</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Menu principal">
+                <ul>
+                    <li><a href="./index.html#em-cartaz">Em cartaz</a></li>
+                    <li><a href="./index.html#estreias">Em breve</a></li>
+                    <li><a href="./index.html#promocoes">Promoções</a></li>
+                    <li><a href="./cardapio.html">Bomboniere</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="./login.html" class="btn btn-outline">Entrar</a>
+                <a href="./sessoes.html" class="btn btn-primary">Comprar ingressos</a>
+            </div>
+        </div>
+    </header>
+    <main id="conteudo" class="container checkout-page">
+        <nav class="breadcrumb" aria-label="Etapas da compra">
+            <ol>
+                <li><a href="./sessoes.html">Sessões</a></li>
+                <li><a href="./assentos.html">Assentos</a></li>
+                <li aria-current="step"><span>Ingressos</span></li>
+                <li><span>Bomboniere</span></li>
+                <li><span>Identificação</span></li>
+                <li><span>Pagamento</span></li>
+            </ol>
+        </nav>
+        <div class="page-heading">
+            <h1>ESCOLHA SEUS INGRESSOS</h1>
+            <p>Distribua a quantidade de ingressos entre as modalidades disponíveis.</p>
+        </div>
+        <div class="checkout-columns">
+            <section class="checkout-box">
+                <h2>TIPOS DE INGRESSO</h2>
+                <div id="tipos-ingresso"></div>
+                <p class="form-note" id="ingressos-restantes" aria-live="polite"></p>
+            </section>
+            <aside class="checkout-summary"><h2>SUA SESSÃO</h2><div class="session-summary"></div>
+                <div class="summary-line"><span>Assentos</span><strong id="assentos-escolhidos"></strong></div>
+                <div class="summary-line summary-total"><span>Total dos ingressos</span><strong id="total-ingressos">R$ 0,00</strong></div>
+                <div class="page-actions"><a class="btn btn-outline" href="./assentos.html">Voltar</a><button class="btn btn-primary" id="continuar" type="button" disabled>Continuar</button></div>
+            </aside>
+        </div>
+    </main>
+    <footer class="page-footer">
+        <div class="container footer-content">
+            <div>
+                <a class="logo" href="./index.html">
+                    <img src="./src/assets/images/cinema/icone-cinequinteto.png" alt="" width="36" height="36">
+                    <span>CINE<span>QUINTETO</span></span>
+                </a>
+                <p>Programação, ingressos e bomboniere.</p>
+            </div>
+            <div>
+                <h2>O CINEMA</h2>
+                <a href="./index.html#unidades">Nossas unidades</a>
+                <a href="./index.html#promocoes">Promoções</a>
+            </div>
+            <div>
+                <h2>PLANEJE SUA VISITA</h2>
+                <a href="./sessoes.html">Ver sessões</a>
+                <a href="./cardapio.html">Ver bomboniere</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">CineQuinteto</div>
+    </footer>
+</body>
+</html>
