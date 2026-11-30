@@ -584,6 +584,12 @@ function iniciarIdentificacao() {
 
     if (login) {
         const visitante = document.querySelector('#guest')
+        const senha = document.querySelector('#senha')
+        const mostrarSenha = document.querySelector('#mostrar-senha')
+        mostrarSenha.addEventListener('change', function () {
+            senha.type = mostrarSenha.checked ? 'text' : 'password'
+        })
+
         if (compraPronta()) visitante.href = './pagamento.html'
         visitante.addEventListener('click', function () {
             if (!compraPronta()) return
@@ -593,6 +599,7 @@ function iniciarIdentificacao() {
         login.addEventListener('submit', function (evento) {
             evento.preventDefault()
             login.reset()
+            senha.type = 'password'
             if (compraPronta()) {
                 compra.identificado = true
                 salvarCompra()
