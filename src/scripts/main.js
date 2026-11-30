@@ -183,7 +183,9 @@ function iniciarSessoes() {
     const continuar = document.querySelector('#continuar')
     const sessaoSalva = compra.sessao
     const primeiroDia = codigoData(hoje)
-    let diaEscolhido = primeiroDia
+    const diasAteSegunda = (1 - hoje.getDay() + 7) % 7
+    const dataPromocao = parametros.get('promo') === 'segunda' ? codigoData(diaDaProgramacao(diasAteSegunda)) : null
+    let diaEscolhido = dataPromocao || primeiroDia
     let horarioEscolhido = null
 
     for (const filme of filmes) {
@@ -208,7 +210,8 @@ function iniciarSessoes() {
         selectCinema.value = sessaoSalva.cinema
     }
 
-    if (sessaoSalva && sessaoSalva.data >= primeiroDia && sessaoSalva.data <= codigoData(diaDaProgramacao(6))) {
+    if (sessaoSalva && sessaoSalva.data >= primeiroDia && sessaoSalva.data <= codigoData(diaDaProgramacao(6)) &&
+        (!dataPromocao || (sessaoSalva.data === dataPromocao && sessaoSalva.formato === '2D'))) {
         diaEscolhido = sessaoSalva.data
         if (sessaoSalva.filme === selectFilme.value && sessaoSalva.cinema === selectCinema.value) {
             horarioEscolhido = sessaoSalva
@@ -240,6 +243,7 @@ function iniciarSessoes() {
         ]
 
         for (const horario of horarios) {
+            if (diaEscolhido === dataPromocao && horario.formato !== '2D') continue
             const botao = criarBotao(horario.hora, '')
             botao.appendChild(criarElemento('small', '', horario.formato + ' · ' + horario.idioma))
             botao.appendChild(criarElemento('small', '', 'Sala ' + horario.sala))
