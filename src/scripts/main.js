@@ -724,6 +724,9 @@ if (pagina === 'confirmacao') {
     if (pedido && buscarFilme(pedido.sessao.filme)) {
         document.querySelector('#numero-pedido').textContent = 'Pedido ' + pedido.numero
         mostrarResumo(pedido)
+        document.querySelector('#imprimir-ingresso').addEventListener('click', function () {
+            window.print()
+        })
     } else {
         window.location.replace('./index.html')
     }

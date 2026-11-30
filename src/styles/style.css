@@ -738,6 +738,35 @@ fieldset legend {
     margin-bottom: 0;
 }
 
+@media print {
+    body[data-page="confirmacao"] {
+        background: #fff;
+        color: #000;
+    }
+
+    body[data-page="confirmacao"] .site-header,
+    body[data-page="confirmacao"] .page-footer,
+    body[data-page="confirmacao"] .skip-link,
+    .confirmation-page .page-actions {
+        display: none;
+    }
+
+    .confirmation-page {
+        width: 100%;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .confirmation-ticket {
+        background: #fff;
+        border: 1px solid #555;
+    }
+
+    .confirmation-ticket .summary-total strong {
+        color: #000;
+    }
+}
+
 @media (max-width: 950px) {
     .header-inner {
         flex-wrap: wrap;
