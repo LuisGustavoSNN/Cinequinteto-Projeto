@@ -7,9 +7,8 @@
     <title>Confirmação | CineQuinteto</title>
     <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
     <link rel="stylesheet" href="./src/styles/style.css">
-    <script src="./src/scripts/main.js" defer></script>
 </head>
-<body data-page="confirmacao">
+<body class="confirmation-page">
     <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
         <div class="container header-inner">
@@ -36,12 +35,16 @@
             <h1>PEDIDO CONFIRMADO</h1>
         </div>
         <article class="checkout-box confirmation-ticket">
-            <div class="ticket-heading"><img class="logo-mark" src="./src/assets/images/cinema/icone.png" alt=""><div><h2>SEU INGRESSO</h2><p id="numero-pedido"></p></div></div>
-            <div id="resumo-pedido"></div>
+            <div class="ticket-heading"><img class="logo-mark" src="./src/assets/images/cinema/icone.png" alt=""><div><h2>INGRESSO DEMONSTRATIVO</h2><p>Pedido de exemplo</p></div></div>
+            <div class="order-film"><img src="./src/assets/images/filmes/interestelar.jpg" alt=""><h3>Interestelar</h3></div>
+            <div class="summary-line"><span>Cinema</span><strong>Quinteto Shopping Central</strong></div>
+            <div class="summary-line"><span>Sessão</span><strong>Segunda-feira · 12:10 · Sala 1 · 2D</strong></div>
+            <div class="summary-line"><span>Ingresso inteiro</span><strong>R$ 24,00</strong></div>
+            <div class="summary-line summary-total"><span>Total demonstrativo</span><strong>R$ 24,00</strong></div>
         </article>
         <div class="page-actions">
             <a class="btn btn-primary" href="./index.html">Voltar à página inicial</a>
-            <button class="btn btn-outline" id="imprimir-ingresso" type="button">Imprimir ingresso</button>
+            <a class="btn btn-outline" href="./sessoes.html">Ver sessões</a>
         </div>
     </main>
 

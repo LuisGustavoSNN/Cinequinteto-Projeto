@@ -7,9 +7,8 @@
     <title>Pagamento | CineQuinteto</title>
     <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
     <link rel="stylesheet" href="./src/styles/style.css">
-    <script src="./src/scripts/main.js" defer></script>
 </head>
-<body data-page="pagamento">
+<body>
     <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
         <div class="container header-inner">
@@ -35,7 +34,6 @@
         <nav class="breadcrumb" aria-label="Etapas da compra">
             <ol>
                 <li><a href="./sessoes.html">Sessões</a></li>
-                <li><a href="./assentos.html">Assentos</a></li>
                 <li><a href="./ingressos.html">Ingressos</a></li>
                 <li><a href="./cardapio.html">Bomboniere</a></li>
                 <li><a href="./login.html">Identificação</a></li>
@@ -46,7 +44,7 @@
             <h1>FINALIZE SUA COMPRA</h1>
         </div>
         <div class="checkout-columns">
-            <form class="checkout-box login-form" id="checkout-form" method="post">
+            <section class="checkout-box login-form">
                 <h2>IDENTIFICAÇÃO DO COMPRADOR</h2>
                 <label class="form-row" for="comprador">
                     Nome completo
@@ -62,26 +60,18 @@
                     <label class="choice"><input type="radio" name="pagamento" value="pix" checked> Pix</label>
                     <label class="choice"><input type="radio" name="pagamento" value="cartao"> Cartão de crédito</label>
                 </fieldset>
-                <fieldset class="payment-fields" id="campos-cartao" disabled hidden>
-                    <legend>Cartão de teste</legend>
-                    <label class="form-row">
-                        Número do cartão
-                        <input type="text" inputmode="numeric" autocomplete="off" maxlength="19" pattern="[0-9]{13,19}" placeholder="0000000000000000" title="Digite de 13 a 19 dígitos, sem espaços." required>
-                    </label>
-                    <div class="two-fields">
-                        <label class="form-row">
-                            Validade
-                            <input id="validade-cartao" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="MM/AA" title="Informe o mês e o ano no formato MM/AA." required>
-                        </label>
-                        <label class="form-row">
-                            Código de segurança
-                            <input type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{3,4}" placeholder="000" title="Digite 3 ou 4 dígitos." required>
-                        </label>
-                    </div>
-                </fieldset>
-                <div class="page-actions"><a class="btn btn-outline" href="./login.html">Voltar</a><button class="btn btn-primary" type="submit">Finalizar compra</button></div>
-            </form>
-            <aside class="checkout-summary"><h2>RESUMO DO PEDIDO</h2><div id="resumo-pedido"></div></aside>
+                <p class="form-note">Demonstração estática: nenhum pagamento será processado e os dados não serão enviados.</p>
+                <div class="page-actions"><a class="btn btn-outline" href="./login.html">Voltar</a><a class="btn btn-primary" href="./confirmacao.html">Finalizar demonstração</a></div>
+            </section>
+            <aside class="checkout-summary">
+                <h2>RESUMO DO PEDIDO</h2>
+                <div class="order-film"><img src="./src/assets/images/filmes/interestelar.jpg" alt=""><h3>Interestelar</h3></div>
+                <div class="summary-line"><span>Cinema</span><strong>Quinteto Shopping Central</strong></div>
+                <div class="summary-line"><span>Sessão</span><strong>Segunda-feira · 12:10 · 2D</strong></div>
+                <div class="summary-line"><span>Ingresso inteiro</span><strong>R$ 24,00</strong></div>
+                <div class="summary-line"><span>Bomboniere</span><strong>Sem produtos</strong></div>
+                <div class="summary-line summary-total"><span>Total demonstrativo</span><strong>R$ 24,00</strong></div>
+            </aside>
         </div>
     </main>
     <footer class="page-footer">

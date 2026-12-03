@@ -7,9 +7,8 @@
     <title>Cadastro | CineQuinteto</title>
     <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
     <link rel="stylesheet" href="./src/styles/style.css">
-    <script src="./src/scripts/main.js" defer></script>
 </head>
-<body data-page="cadastro">
+<body>
     <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
         <div class="container header-inner">
@@ -35,7 +34,6 @@
         <nav class="breadcrumb" aria-label="Etapas da compra">
             <ol>
                 <li><a href="./sessoes.html">Sessões</a></li>
-                <li><a href="./assentos.html">Assentos</a></li>
                 <li><a href="./ingressos.html">Ingressos</a></li>
                 <li><a href="./cardapio.html">Bomboniere</a></li>
                 <li aria-current="step"><span>Identificação</span></li>
@@ -49,7 +47,7 @@
             <div class="auth-image"><img src="./src/assets/images/cinema/sala.jpg" alt="Sala de cinema com fileiras de poltronas vermelhas"></div>
             <section class="checkout-box auth-box">
                 <h2>CADASTRO</h2>
-                <form id="registro" class="login-form" method="post">
+                <div class="login-form">
                     <label class="form-row" for="nome">
                         Nome completo
                         <input id="nome" name="nome" type="text" required autocomplete="name">
@@ -83,10 +81,9 @@
                         <p>Os dados do formulário são descartados após o envio.</p>
                     </details>
                     <label class="check-choice"><input type="checkbox" id="termos" required> Aceito os termos de uso</label>
-                    <button class="btn btn-primary" type="submit">Cadastrar</button>
-                    <p id="login-message" class="form-note" role="status"></p>
-                </form>
-                <p class="form-note">Já tem cadastro? <a class="text-link" href="./login.html">Voltar ao login</a></p>
+                    <p class="form-note">Esta é uma demonstração estática. O cadastro não envia nem salva dados.</p>
+                    <a class="btn btn-primary" href="./login.html">Voltar ao login</a>
+                </div>
             </section>
         </div>
     </main>

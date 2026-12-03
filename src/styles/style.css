@@ -535,13 +535,17 @@ fieldset legend {
 }
 
 .date-options button[aria-pressed="true"],
-.session-options button[aria-pressed="true"] {
+.session-options button[aria-pressed="true"],
+.date-options button.selected,
+.session-options button.selected {
     border-color: var(--color-accent);
     background-color: var(--color-primary-dark);
 }
 
 .date-options button[aria-pressed="true"] small,
-.session-options button[aria-pressed="true"] small {
+.session-options button[aria-pressed="true"] small,
+.date-options button.selected small,
+.session-options button.selected small {
     color: var(--color-light);
 }
 
@@ -561,67 +565,6 @@ fieldset legend {
 .form-note {
     color: var(--color-muted);
     font-size: var(--font-size-caption);
-}
-
-.screen {
-    width: 85%;
-    max-width: 400px;
-    margin: 4px auto 18px;
-    padding: 5px 0;
-    border-top: 3px solid var(--color-light);
-    color: var(--color-muted);
-    font-size: 12px;
-    text-align: center;
-    letter-spacing: 3px;
-}
-
-.seat-map {
-    display: grid;
-    grid-template-columns: 16px repeat(5, 1fr) 8px repeat(5, 1fr);
-    align-items: center;
-    gap: 5px;
-    max-width: 490px;
-    margin: 0 auto;
-}
-
-.seat {
-    height: 32px;
-    min-width: 0;
-    border: 1px solid #777;
-    border-radius: 6px 6px 3px 3px;
-    background-color: var(--color-secondary);
-    font-size: 11px;
-}
-
-.row-label {
-    color: var(--color-muted);
-    font-size: 12px;
-}
-
-.seat.occupied {
-    background-color: var(--color-dark);
-    color: var(--color-muted);
-    text-decoration: line-through;
-}
-
-.seat.selected {
-    background-color: var(--color-primary);
-}
-
-.seat-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 16px;
-    font-size: 12px;
-}
-
-.seat-legend .seat {
-    display: inline-block;
-    width: 14px;
-    height: 12px;
-    vertical-align: middle;
 }
 
 .summary-line,
@@ -739,14 +682,14 @@ fieldset legend {
 }
 
 @media print {
-    body[data-page="confirmacao"] {
+    body.confirmation-page {
         background: #fff;
         color: #000;
     }
 
-    body[data-page="confirmacao"] .site-header,
-    body[data-page="confirmacao"] .page-footer,
-    body[data-page="confirmacao"] .skip-link,
+    body.confirmation-page .site-header,
+    body.confirmation-page .page-footer,
+    body.confirmation-page .skip-link,
     .confirmation-page .page-actions {
         display: none;
     }
@@ -905,8 +848,4 @@ fieldset legend {
         flex-direction: column;
     }
 
-    .seat-map {
-        grid-template-columns: 12px repeat(5, 1fr) 4px repeat(5, 1fr);
-        gap: 3px;
-    }
 }

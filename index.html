@@ -7,9 +7,8 @@
     <title>CineQuinteto | Cinema, sessões e ingressos</title>
     <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
     <link rel="stylesheet" href="./src/styles/style.css">
-    <script src="./src/scripts/main.js" defer></script>
 </head>
-<body data-page="inicio">
+<body>
     <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
         <div class="container header-inner">
@@ -39,7 +38,7 @@
                 <p class="film-meta"><span class="rating rating-10" title="Classificação 10 anos">10</span> 2014 · Ficção científica · 2h 49min</p>
                 <p class="hero-description">Com a Terra à beira do colapso, uma equipe atravessa um buraco de minhoca em busca de um novo lar para a humanidade.</p>
                 <nav class="hero-actions" aria-label="Opções do destaque">
-                    <a class="btn btn-primary" href="./sessoes.html?filme=interestelar">Ver sessões</a>
+                    <a class="btn btn-primary" href="./sessoes.html">Ver sessões</a>
                     <a class="btn btn-outline" href="#em-cartaz">Explorar filmes</a>
                 </nav>
             </div>
@@ -49,12 +48,9 @@
 
         <div class="section-statistics">
             <div class="container location-content">
-                <label for="cinema-inicio">Seu cinema</label>
-                <select id="cinema-inicio">
-                    <option value="centro">Quinteto Shopping Central</option>
-                    <option value="parque">Quinteto Parque Shopping</option>
-                </select>
-                <a class="text-link" id="programacao-local" href="./sessoes.html">Ver programação</a>
+                <span>Escolha seu cinema</span>
+                <a class="text-link" href="./sessoes.html#central">Shopping Central</a>
+                <a class="text-link" href="./sessoes.html#parque">Parque Shopping</a>
             </div>
         </div>
 
@@ -72,7 +68,7 @@
                     <div class="card-body">
                         <h3>Interestelar</h3>
                         <p class="film-meta"><span class="rating rating-10" title="Classificação 10 anos">10</span> 2014 · Ficção científica · 2h 49min</p>
-                        <a class="btn btn-outline" href="./sessoes.html?filme=interestelar" aria-label="Ver sessões de Interestelar">Ver sessões</a>
+                        <a class="btn btn-outline" href="./sessoes.html" aria-label="Ver sessões de Interestelar">Ver sessões</a>
                     </div>
                 </article>
                 <article class="records-card">
@@ -80,7 +76,7 @@
                     <div class="card-body">
                         <h3>Batman</h3>
                         <p class="film-meta"><span class="rating rating-14" title="Classificação 14 anos">14</span> 2022 · Ação · 2h 56min</p>
-                        <a class="btn btn-outline" href="./sessoes.html?filme=batman" aria-label="Ver sessões de Batman">Ver sessões</a>
+                        <a class="btn btn-outline" href="./sessoes.html" aria-label="Ver sessões de Batman">Ver sessões</a>
                     </div>
                 </article>
                 <article class="records-card">
@@ -88,7 +84,7 @@
                     <div class="card-body">
                         <h3>Robô Selvagem</h3>
                         <p class="film-meta"><span class="rating rating-L" title="Classificação livre">L</span> 2024 · Animação · 1h 42min</p>
-                        <a class="btn btn-outline" href="./sessoes.html?filme=robo-selvagem" aria-label="Ver sessões de Robô Selvagem">Ver sessões</a>
+                        <a class="btn btn-outline" href="./sessoes.html" aria-label="Ver sessões de Robô Selvagem">Ver sessões</a>
                     </div>
                 </article>
                 <article class="records-card">
@@ -96,7 +92,7 @@
                     <div class="card-body">
                         <h3>Ford vs Ferrari</h3>
                         <p class="film-meta"><span class="rating rating-12" title="Classificação 12 anos">12</span> 2019 · Drama · 2h 35min</p>
-                        <a class="btn btn-outline" href="./sessoes.html?filme=ford-vs-ferrari" aria-label="Ver sessões de Ford vs Ferrari">Ver sessões</a>
+                        <a class="btn btn-outline" href="./sessoes.html" aria-label="Ver sessões de Ford vs Ferrari">Ver sessões</a>
                     </div>
                 </article>
             </div>
@@ -147,7 +143,7 @@
                 <div class="highlights-content">
                     <h3>Segunda de Cinema</h3>
                     <p>Ingresso inteiro 2D por R$ 24,00 às segundas-feiras em nossas duas unidades.</p>
-                    <a class="btn btn-primary" href="./sessoes.html?promo=segunda">Ver sessões 2D de segunda</a>
+                    <a class="btn btn-primary" href="./sessoes.html#central">Ver sessões 2D de segunda</a>
                 </div>
             </article>
         </section>
@@ -198,12 +194,12 @@
                 <article class="checkout-box">
                     <h3>Shopping Central</h3>
                     <p>Unidade Centro · Salas 2D e 3D</p>
-                    <a class="text-link" href="./sessoes.html?cinema=centro">Ver sessões</a>
+                    <a class="text-link" href="./sessoes.html#central">Ver sessões</a>
                 </article>
                 <article class="checkout-box">
                     <h3>Parque Shopping</h3>
                     <p>Unidade Parque · Salas 2D e 3D</p>
-                    <a class="text-link" href="./sessoes.html?cinema=parque">Ver sessões</a>
+                    <a class="text-link" href="./sessoes.html#parque">Ver sessões</a>
                 </article>
             </div>
         </section>

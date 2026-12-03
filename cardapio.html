@@ -7,9 +7,8 @@
     <title>Bomboniere | CineQuinteto</title>
     <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
     <link rel="stylesheet" href="./src/styles/style.css">
-    <script src="./src/scripts/main.js" defer></script>
 </head>
-<body data-page="cardapio">
+<body>
     <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
         <div class="container header-inner">
@@ -35,7 +34,6 @@
         <nav class="breadcrumb" aria-label="Etapas da compra">
             <ol>
                 <li><a href="./sessoes.html">Sessões</a></li>
-                <li><a href="./assentos.html">Assentos</a></li>
                 <li><a href="./ingressos.html">Ingressos</a></li>
                 <li aria-current="step"><span>Bomboniere</span></li>
                 <li><span>Identificação</span></li>
@@ -44,13 +42,27 @@
         </nav>
         <div class="page-heading">
             <h1>BOMBONIERE</h1>
-            <p>Escolha pipocas, bebidas e combos para a sua sessão.</p>
+            <p>Confira os produtos e preços da bomboniere.</p>
         </div>
         <div class="checkout-columns menu-columns">
-            <section><h2 class="sr-only">Produtos da bomboniere</h2><div class="records-container product-container" id="produtos"></div></section>
-            <aside class="checkout-summary"><h2>SUA SACOLA</h2><div id="itens-sacola" aria-live="polite"></div>
-                <div class="summary-line summary-total"><span>Subtotal da bomboniere</span><strong id="subtotal-produtos">R$ 0,00</strong></div>
-                <div class="page-actions" id="acoes-cardapio"><a class="btn btn-primary" href="./sessoes.html">Escolher sessão</a></div>
+            <section>
+                <h2 class="sr-only">Produtos da bomboniere</h2>
+                <div class="records-container product-container">
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/pipoca-p.jpg" alt="Pipoca pequena"><div class="card-body"><h3>Pipoca pequena</h3><p>Pipoca salgada em porção individual de 45 g.</p><p class="price">R$ 14,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/pipoca-m.jpg" alt="Pipoca média"><div class="card-body"><h3>Pipoca média</h3><p>Pipoca salgada em porção de 80 g.</p><p class="price">R$ 19,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/pipoca-g.jpg" alt="Pipoca grande"><div class="card-body"><h3>Pipoca grande</h3><p>Balde com 130 g de pipoca salgada.</p><p class="price">R$ 24,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/refrigerante.jpg" alt="Refrigerante"><div class="card-body"><h3>Refrigerante</h3><p>Refrigerante de cola com gelo, 500 ml.</p><p class="price">R$ 12,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/chocolate.jpg" alt="Chocolate"><div class="card-body"><h3>Chocolate</h3><p>Barra de chocolate ao leite, 80 g.</p><p class="price">R$ 10,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/nachos.jpg" alt="Nachos"><div class="card-body"><h3>Nachos</h3><p>Tortilhas crocantes com molho de queijo.</p><p class="price">R$ 21,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/combo-individual.jpg" alt="Combo individual"><div class="card-body"><h3>Combo individual</h3><p>Pipoca pequena e um refrigerante de 500 ml.</p><p class="price">R$ 23,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/combo-casal.jpg" alt="Combo casal"><div class="card-body"><h3>Combo casal</h3><p>Pipoca grande e dois refrigerantes de 500 ml.</p><p class="price">R$ 42,00</p></div></article>
+                    <article class="records-card"><img class="product-image" src="./src/assets/images/combos/combo-familia.jpg" alt="Combo família"><div class="card-body"><h3>Combo família</h3><p>Duas pipocas grandes, três refrigerantes e um chocolate.</p><p class="price">R$ 79,00</p></div></article>
+                </div>
+            </section>
+            <aside class="checkout-summary">
+                <h2>SUA SACOLA</h2>
+                <p class="form-note">A sacola não salva produtos nesta versão demonstrativa.</p>
+                <div class="page-actions"><a class="btn btn-outline" href="./ingressos.html">Voltar</a><a class="btn btn-primary" href="./login.html">Continuar sem produtos</a></div>
             </aside>
         </div>
     </main>

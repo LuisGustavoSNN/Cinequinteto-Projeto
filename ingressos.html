@@ -7,9 +7,8 @@
     <title>Ingressos | CineQuinteto</title>
     <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
     <link rel="stylesheet" href="./src/styles/style.css">
-    <script src="./src/scripts/main.js" defer></script>
 </head>
-<body data-page="ingressos">
+<body>
     <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
         <div class="container header-inner">
@@ -35,7 +34,6 @@
         <nav class="breadcrumb" aria-label="Etapas da compra">
             <ol>
                 <li><a href="./sessoes.html">Sessões</a></li>
-                <li><a href="./assentos.html">Assentos</a></li>
                 <li aria-current="step"><span>Ingressos</span></li>
                 <li><span>Bomboniere</span></li>
                 <li><span>Identificação</span></li>
@@ -44,18 +42,27 @@
         </nav>
         <div class="page-heading">
             <h1>ESCOLHA SEUS INGRESSOS</h1>
-            <p>Distribua a quantidade de ingressos entre as modalidades disponíveis.</p>
+            <p>Valores demonstrativos por modalidade. A página não calcula nem registra uma compra.</p>
         </div>
         <div class="checkout-columns">
             <section class="checkout-box">
                 <h2>TIPOS DE INGRESSO</h2>
-                <div id="tipos-ingresso"></div>
-                <p class="form-note" id="ingressos-restantes" aria-live="polite"></p>
+                <div class="ticket-option">
+                    <div><strong>Ingresso inteiro</strong><p>Valor por ingresso</p></div>
+                    <strong>R$ 30,00</strong>
+                </div>
+                <div class="ticket-option">
+                    <div><strong>Meia-entrada</strong><p>Mediante comprovação</p></div>
+                    <strong>R$ 15,00</strong>
+                </div>
+                <p class="form-note">Na promoção de segunda-feira, o ingresso 2D custa R$ 24,00.</p>
             </section>
-            <aside class="checkout-summary"><h2>SUA SESSÃO</h2><div class="session-summary"></div>
-                <div class="summary-line"><span>Assentos</span><strong id="assentos-escolhidos"></strong></div>
-                <div class="summary-line summary-total"><span>Total dos ingressos</span><strong id="total-ingressos">R$ 0,00</strong></div>
-                <div class="page-actions"><a class="btn btn-outline" href="./assentos.html">Voltar</a><button class="btn btn-primary" id="continuar" type="button" disabled>Continuar</button></div>
+            <aside class="checkout-summary">
+                <h2>SUA SESSÃO</h2>
+                <p><strong>Interestelar</strong></p>
+                <p>Quinteto Shopping Central · Segunda-feira · 12:10</p>
+                <p class="form-note">Sessão de exemplo; esta página não salva seleção de ingressos.</p>
+                <div class="page-actions"><a class="btn btn-outline" href="./sessoes.html">Voltar</a><a class="btn btn-primary" href="./cardapio.html">Continuar</a></div>
             </aside>
         </div>
     </main>

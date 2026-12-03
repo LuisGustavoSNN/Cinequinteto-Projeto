@@ -7,9 +7,8 @@
     <title>Sessões | CineQuinteto</title>
     <link rel="icon" type="image/png" href="./src/assets/images/cinema/icone.png">
     <link rel="stylesheet" href="./src/styles/style.css">
-    <script src="./src/scripts/main.js" defer></script>
 </head>
-<body data-page="sessoes">
+<body>
     <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
         <div class="container header-inner">
@@ -35,7 +34,6 @@
         <nav class="breadcrumb" aria-label="Etapas da compra">
             <ol>
                 <li aria-current="step"><span>Sessões</span></li>
-                <li><span>Assentos</span></li>
                 <li><span>Ingressos</span></li>
                 <li><span>Bomboniere</span></li>
                 <li><span>Identificação</span></li>
@@ -48,18 +46,40 @@
         </div>
         <div class="checkout-columns session-columns">
             <aside class="checkout-summary film-panel">
-                <img id="filme-poster" alt="" hidden>
-                <div><h2 id="filme-nome"></h2><p class="film-meta" id="filme-meta"></p><p id="filme-sinopse"></p></div>
+                <img src="./src/assets/images/filmes/interestelar.jpg" alt="Pôster de Interestelar">
+                <div>
+                    <h2>Interestelar</h2>
+                    <p class="film-meta">10 anos · 2014 · Ficção científica · 2h 49min</p>
+                    <p>Com a Terra à beira do colapso, uma equipe atravessa um buraco de minhoca em busca de um novo lar para a humanidade.</p>
+                </div>
             </aside>
             <section class="checkout-box" aria-labelledby="sessao-titulo">
-                <h2 id="sessao-titulo">PROGRAMAÇÃO</h2>
-                <div class="two-fields">
-                    <label class="form-row" for="filme-select">Filme<select id="filme-select"></select></label>
-                    <label class="form-row" for="cinema-select">Cinema<select id="cinema-select"><option value="centro">Quinteto Shopping Central</option><option value="parque">Quinteto Parque Shopping</option></select></label>
-                </div>
-                <fieldset><legend>Escolha a data</legend><div class="date-options" id="datas"></div></fieldset>
-                <fieldset><legend>Horários disponíveis</legend><div class="session-options" id="horarios"></div></fieldset>
-                <div class="page-actions"><a class="btn btn-outline" href="./index.html#em-cartaz">Voltar aos filmes</a><button class="btn btn-primary" id="continuar" type="button" disabled>Continuar</button></div>
+                <h2 id="sessao-titulo">SESSÕES DEMONSTRATIVAS</h2>
+                <p class="form-note">Escolha um horário para seguir para a página de ingressos. Esta demonstração não guarda suas escolhas.</p>
+                <section id="central">
+                    <h3>Quinteto Shopping Central</h3>
+                    <p class="form-note">Segunda-feira · Ingressos 2D por R$ 24,00</p>
+                    <div class="session-options">
+                        <a class="btn btn-outline" href="./ingressos.html">12:10 · 2D · Dublada · R$ 24,00</a>
+                        <a class="btn btn-outline" href="./ingressos.html">15:30 · 2D · Dublada · R$ 24,00</a>
+                    </div>
+                    <p class="form-note">Outros dias · Ingresso inteiro por R$ 30,00</p>
+                    <div class="session-options">
+                        <a class="btn btn-outline" href="./ingressos.html">18:50 · 2D · Legendada</a>
+                        <a class="btn btn-outline" href="./ingressos.html">22:10 · 2D · Legendada</a>
+                    </div>
+                </section>
+                <section id="parque">
+                    <h3>Quinteto Parque Shopping</h3>
+                    <p class="form-note">Ingressos inteiros por R$ 30,00</p>
+                    <div class="session-options">
+                        <a class="btn btn-outline" href="./ingressos.html">10:45 · 2D · Dublada</a>
+                        <a class="btn btn-outline" href="./ingressos.html">14:05 · 2D · Dublada</a>
+                        <a class="btn btn-outline" href="./ingressos.html">17:25 · 2D · Legendada</a>
+                        <a class="btn btn-outline" href="./ingressos.html">20:45 · 2D · Legendada</a>
+                    </div>
+                </section>
+                <div class="page-actions"><a class="btn btn-outline" href="./index.html#em-cartaz">Voltar aos filmes</a></div>
             </section>
         </div>
     </main>
