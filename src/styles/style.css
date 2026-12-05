@@ -601,6 +601,25 @@ fieldset legend {
     font-size: 18px;
 }
 
+.quantity-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--color-muted);
+    font-size: var(--font-size-caption);
+}
+
+.quantity-control input {
+    width: 68px;
+    min-height: 36px;
+    padding: 5px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background-color: var(--color-dark);
+    color: var(--color-light);
+}
+
 .auth-image img {
     width: 100%;
     border-radius: 8px;
